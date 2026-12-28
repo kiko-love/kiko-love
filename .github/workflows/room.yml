@@ -1,0 +1,62 @@
+name: Pixel room (Beijing)
+
+on:
+  schedule:
+    # Each boundary, plus a second attempt if GitHub skips the top of the hour.
+    - cron: '0,13 0,6,10,17,19 * * *'
+      timezone: Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/rooms/**'
+      - '.github/workflows/room.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-pixel-room
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Publish the current scene to room-live
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Select by the actual start time, even for retries and delayed runs.
+          case "$(TZ=Asia/Shanghai date +%H)" in
+            0[0-5])      scene=00-06-midnight ;;
+            0[6-9])      scene=06-10-morning ;;
+            1[0-6])      scene=10-17-day ;;
+            1[78])       scene=17-19-sunset ;;
+            19|2[0-3])   scene=19-24-evening ;;
+            *) exit 1 ;;
+          esac
+          echo "Beijing scene: $scene"
+          cp "assets/rooms/$scene.gif" "$RUNNER_TEMP/room.gif"
+          cp "assets/rooms/$scene.png" "$RUNNER_TEMP/still.png"
+
+          if git show-ref --verify --quiet refs/remotes/origin/room-live; then
+            git switch --detach origin/room-live
+          else
+            git switch --orphan room-live
+          fi
+          cp "$RUNNER_TEMP/room.gif" "$RUNNER_TEMP/still.png" .
+          git add -- room.gif still.png
+          if git diff --cached --quiet; then
+            echo 'Scene already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Show $scene (Beijing)"
+          git push origin HEAD:refs/heads/room-live
