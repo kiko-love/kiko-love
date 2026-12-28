@@ -1,3 +1,5 @@
 *.md text eol=lf
 *.svg text eol=lf
 *.gif binary
+*.png binary
+*.yml text eol=lf

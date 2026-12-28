@@ -1,15 +1,21 @@
 # 像素小屋
 
-| 主题 | 动态效果设置 | 素材 |
-| --- | --- | --- |
-| 浅色 | 默认 | [room-day.gif](./room-day.gif) |
-| 浅色 | 减少动态效果 | [room-day-still.svg](./room-day-still.svg) |
-| 深色 | 默认 | [room-night.gif](./room-night.gif) |
-| 深色 | 减少动态效果 | [room-night-still.svg](./room-night-still.svg) |
+窗外的天色跟随北京时间（Asia/Shanghai），不受访客的系统主题影响。开启「减少动态效果」时，主页显示同一时段的静态图。
 
-四张素材均为 1056 × 288 像素。两张 GIF 各有 150 帧，每 12 秒循环一次。
+| 北京时间 | 场景 | 动画 | 静态图 |
+| --- | --- | --- | --- |
+| 06:00–10:00 | 清晨 · 趁热喝口咖啡 | [GIF](./rooms/06-10-morning.gif) | [PNG](./rooms/06-10-morning.png) |
+| 10:00–17:00 | 白天 · 写代码的好天气 | [GIF](./rooms/10-17-day.gif) | [PNG](./rooms/10-17-day.png) |
+| 17:00–19:00 | 黄昏 · 等一群飞鸟经过 | [GIF](./rooms/17-19-sunset.gif) | [PNG](./rooms/17-19-sunset.png) |
+| 19:00–24:00 | 夜晚 · 再听一首 | [GIF](./rooms/19-24-evening.gif) | [PNG](./rooms/19-24-evening.png) |
+| 00:00–06:00 | 深夜 · 电脑和我都休眠了 | [GIF](./rooms/00-06-midnight.gif) | [PNG](./rooms/00-06-midnight.png) |
 
-## 更新后检查
+画面为 1056 × 288 像素。每张 GIF 有 150 帧，12 秒循环一次。
 
-1. 在[主页 README](../README.md) 的 `<picture>` 中，把同时匹配深色和减少动态效果的 `<source>` 放在最前面。浏览器会选择第一个匹配项。如果通用静态图排在前面，夜间会出现晚霞。如果深色动图排在前面，减少动态效果就不会生效。
-2. 在浏览器中分别预览表里的四种组合。用开发者工具选中小屋的 `<img>`，在控制台查看 `$0.currentSrc`，确认文件名与表格一致，并检查静态图和动图切换时画面尺寸是否稳定。
+## 切换与更新
+
+[工作流](../.github/workflows/room.yml) 在每个时段开始时运行，13 分钟后补查一次。它按实际运行时的北京时间选择素材，仅在文件有变化时把 `room.gif` 和 `still.png` 一起提交到 [room-live 分支](https://github.com/kiko-love/kiko-love/tree/room-live)。定时任务排队和图片缓存可能让切换稍晚生效。
+
+替换 `rooms/` 中的同名文件并推送到 `main` 会自动刷新当前时段。也可以在 [Actions](https://github.com/kiko-love/kiko-love/actions/workflows/room.yml) 中选择 `main` 并点击 **Run workflow** 手动同步。
+
+旧版按明暗主题切换的两张 GIF 和两张 SVG 保留在此目录，方便原有链接继续使用。
