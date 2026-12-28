@@ -1,9 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/room-night-still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/room-day-still.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/room-night.gif">
-    <img width="100%" alt="蓝发的 kikolove 戴着耳机在窗边写代码，桌上的咖啡冒着热气" src="./assets/room-day.gif">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kiko-love/kiko-love/room-live/still.png">
+    <img width="100%" alt="蓝发的 kikolove 和小猫在像素小屋里，窗外的天色随北京时间变化" src="https://raw.githubusercontent.com/kiko-love/kiko-love/room-live/room.gif">
   </picture>
 </p>
 
