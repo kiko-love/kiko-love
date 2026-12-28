@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 72" width="1056" height="288" shape-rendering="crispEdges" role="img" aria-label="kikolove">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 72" width="1056" height="288" shape-rendering="crispEdges" role="img" xml:lang="zh-CN" aria-labelledby="day-title" aria-describedby="day-desc">
+  <title id="day-title">kikolove 的像素小屋 · 晚霞</title>
+  <desc id="day-desc">蓝发的 kikolove 戴着耳机写代码，窗外的夕阳把城市染成了橘粉色。</desc>
   <path fill="#8b7bb9" d="M0 0h264v72h-264Z"/>
   <path fill="#605b99" d="M0 0h264v4h-264Z"/>
   <path fill="#a999d0" d="M0 5h264v1h-264Z"/>
