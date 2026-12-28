@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 72" width="1056" height="288" shape-rendering="crispEdges" role="img" aria-label="kikolove">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 72" width="1056" height="288" shape-rendering="crispEdges" role="img" xml:lang="zh-CN" aria-labelledby="night-title" aria-describedby="night-desc">
+  <title id="night-title">kikolove 的像素小屋 · 月夜</title>
+  <desc id="night-desc">蓝发的 kikolove 戴着耳机在台灯下写代码，窗外的月亮挂在城市上空。</desc>
   <path fill="#34366c" d="M0 0h264v72h-264Z"/>
   <path fill="#22234e" d="M0 0h264v4h-264Z"/>
   <path fill="#464582" d="M0 5h264v1h-264Z"/>
